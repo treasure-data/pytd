@@ -24,7 +24,7 @@ Installation
 Requirements
 ~~~~~~~~~~~~
 
-* Python 3.10 or later
+* Python 3.11 or later
 * pandas 2.1 or later
 
 

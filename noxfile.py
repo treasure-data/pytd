@@ -22,7 +22,7 @@ def typecheck(session):
     "python,pandas",
     [
         (python, pandas)
-        for python in ("3.10", "3.11", "3.12", "3.13", "3.14")
+        for python in ("3.11", "3.12", "3.13", "3.14")
         for pandas in ("2.3.3",)
     ],
 )
