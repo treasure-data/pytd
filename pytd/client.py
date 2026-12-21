@@ -355,6 +355,13 @@ class Client:
             - overwrite: drop it, recreate it, and insert data.
             - append: insert data. Create if does not exist.
             - ignore: do nothing.
+
+        **kwargs
+            Additional writer-specific arguments passed to
+            :meth:`pytd.writer.Writer.write_dataframe`. For example,
+            ``insert_into`` accepts Treasure Data query parameters such as
+            ``priority``, which are forwarded to :meth:`pytd.Client.query`
+            for the ``INSERT INTO`` query.
         """
         if isinstance(destination, str):
             if "." in destination:

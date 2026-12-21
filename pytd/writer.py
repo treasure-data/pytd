@@ -257,6 +257,7 @@ class InsertIntoWriter(Writer):
         dataframe: pd.DataFrame,
         table: "Table",
         if_exists: Literal["error", "overwrite", "append", "ignore"],
+        **kwargs: Any,
     ) -> None:
         """Write a given DataFrame to a Treasure Data table.
 
@@ -275,6 +276,33 @@ class InsertIntoWriter(Writer):
             - overwrite: drop it, recreate it, and insert data.
             - append: insert data. Create if does not exist.
             - ignore: do nothing.
+
+        **kwargs
+            Treasure Data-specific optional query parameters passed to
+            :meth:`pytd.Client.query` when issuing the ``INSERT INTO`` query,
+            e.g., ``priority``, ``retry_limit``, ``wait_interval`` and
+            ``wait_callback``. Giving any of these forces the query to be
+            issued via Treasure Data REST API (``tdclient``).
+
+            - ``priority`` (int or str): priority
+
+                - -2: "VERY LOW"
+                - -1: "LOW"
+                -  0: "NORMAL"
+                -  1: "HIGH"
+                -  2: "VERY HIGH"
+
+            Examples
+            ---------
+
+            >>> import pytd
+            >>> import pandas as pd
+            >>> client = pytd.Client()
+            >>> df = pd.DataFrame({"a": [1, 2]})
+            >>> client.load_table_from_dataframe(
+            ...     df, "mydb.foo", writer="insert_into",
+            ...     if_exists="overwrite", priority="LOW"
+            ... )
         """
         if self.closed:
             raise RuntimeError("this writer is already closed and no longer available")
@@ -292,6 +320,7 @@ class InsertIntoWriter(Writer):
             column_names,
             column_types,
             if_exists,
+            **kwargs,
         )
 
     def _insert_into(
@@ -301,6 +330,7 @@ class InsertIntoWriter(Writer):
         column_names: list[str],
         column_types: list[str],
         if_exists: Literal["error", "overwrite", "append", "ignore"],
+        **kwargs: Any,
     ) -> None:
         """Write a given lists to a Treasure Data table.
 
@@ -328,6 +358,11 @@ class InsertIntoWriter(Writer):
             - overwrite: drop it, recreate it, and insert data.
             - append: insert data. Create if does not exist.
             - ignore: do nothing.
+
+        **kwargs
+            Treasure Data-specific optional query parameters passed to
+            :meth:`pytd.Client.query` for the ``INSERT INTO`` query, such as
+            ``priority``.
         """
 
         if table.exists:
@@ -350,7 +385,7 @@ class InsertIntoWriter(Writer):
         q_insert = self._build_query(
             table.database, table.table, list_of_tuple, column_names
         )
-        table.client.query(q_insert, engine="presto")
+        table.client.query(q_insert, engine="presto", **kwargs)
 
     def _build_query(
         self,

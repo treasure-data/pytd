@@ -200,6 +200,32 @@ class InsertIntoWriterTestCase(unittest.TestCase):
                 pd.DataFrame([[1, 2], [3, 4]]), self.table, if_exists="bar"
             )
 
+    def test_write_dataframe_without_query_params(self):
+        self.writer.write_dataframe(
+            pd.DataFrame([[1, 2], [3, 4]]), self.table, "append"
+        )
+        _, kwargs = self.table.client.query.call_args
+        self.assertEqual(kwargs, {"engine": "presto"})
+
+    def test_write_dataframe_with_priority(self):
+        self.writer.write_dataframe(
+            pd.DataFrame([[1, 2], [3, 4]]), self.table, "overwrite", priority="LOW"
+        )
+        self.assertEqual(self.table.client.query.call_count, 1)
+        _, kwargs = self.table.client.query.call_args
+        self.assertEqual(kwargs, {"engine": "presto", "priority": "LOW"})
+
+    def test_write_dataframe_with_query_params(self):
+        self.writer.write_dataframe(
+            pd.DataFrame([[1, 2], [3, 4]]),
+            self.table,
+            "append",
+            priority=-1,
+            retry_limit=3,
+        )
+        _, kwargs = self.table.client.query.call_args
+        self.assertEqual(kwargs, {"engine": "presto", "priority": -1, "retry_limit": 3})
+
     def test_schema(self):
         df = pd.DataFrame(
             {"a": [1, 2], "b": [None, 3], "c": pd.array([4, np.nan], dtype="Int64")}

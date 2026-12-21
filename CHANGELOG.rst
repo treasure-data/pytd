@@ -1,6 +1,12 @@
 Changelog
 =========
 
+v2.4.1 (Unreleased)
+-------------------
+
+- Support Treasure Data query parameters such as ``priority`` for ``InsertIntoWriter``
+  (e.g., ``client.load_table_from_dataframe(df, 'db.tbl', writer='insert_into', priority='LOW')``)
+
 v2.4.0 (2026-02-03)
 -------------------
 
