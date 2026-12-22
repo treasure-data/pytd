@@ -42,3 +42,15 @@ class TableTestCase(unittest.TestCase):
         writer = MagicMock()
         self.table.import_dataframe(df, writer)
         self.assertTrue(writer.write_dataframe.called)
+
+    def test_import_dataframe_insert_into_with_priority(self):
+        df = pd.DataFrame(data={"col1": [1, 2], "col2": [3, 10]})
+        self.table.import_dataframe(
+            df, "insert_into", if_exists="overwrite", priority="LOW"
+        )
+        self.table.client.query.assert_called_with(
+            f"INSERT INTO {self.database_name}.{self.table_name} (col1, col2) "
+            "VALUES (1, 3), (2, 10)",
+            engine="presto",
+            priority="LOW",
+        )
