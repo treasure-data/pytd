@@ -14,12 +14,11 @@
 # import sys
 # sys.path.insert(0, os.path.abspath('.'))
 
+import importlib.metadata
 import inspect
 import os
 import subprocess
 import sys
-
-import pkg_resources
 
 GH_ORGANIZATION = "treasure-data"
 GH_PROJECT = "pytd"
@@ -83,7 +82,7 @@ copyright = "2019, Treasure Data"
 author = "Treasure Data"
 
 # The full version, including alpha/beta/rc tags
-release = pkg_resources.get_distribution(PACKAGE).version
+release = importlib.metadata.version(PACKAGE)
 
 
 # -- General configuration ---------------------------------------------------
