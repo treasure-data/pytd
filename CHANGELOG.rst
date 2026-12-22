@@ -1,6 +1,13 @@
 Changelog
 =========
 
+v2.5.0 (2026-12-22)
+-------------------
+
+- Require Python 3.11 or later (drop Python 3.10, which is end-of-life)
+- Require trino minimum version of 0.341.0
+- Fix Read the Docs build by getting the version from importlib.metadata
+
 v2.4.0 (2026-02-03)
 -------------------
 
